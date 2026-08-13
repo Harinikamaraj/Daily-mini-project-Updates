@@ -1,32 +1,21 @@
-let count=0;
-const counter = document.getElementById('counter');
-const incrementButton = document.getElementById('increment');
-const decrementButton = document.getElementById('decrement');
-const resetButton = document.getElementById('reset');
-const message = document.querySelector('h3');
-
-function updatecounter(){
-    counter.textContent = count;
- if (count === 0) {
-    message.textContent = "Counter is Zero";
-    message.style.color = "gray";
-  } else if (count > 0) {
-    message.textContent = `Counter is ${count}`;
-    message.style.color = "green";
-  } else {
-    message.textContent = `Counter is ${count}`;
-    message.style.color = "red";
-  }}
-incrementButton.addEventListener('click', () => {
-    count++;
-    updatecounter();
+const display = document.getElementById('display');
+const buttons = document.querySelectorAll('.button');
+buttons.forEach(button => {
+    button.addEventListener('click', () => {
+        const value = button.textContent;
+        if(value==='C'){
+            display.textContent = '';
+        }else if(value==='Back'){
+            display.textContent = display.textContent.slice(0,-1);
+        }else if(value=== '='){
+            try{
+                display.textContent = eval(display.textContent);
+            }catch{
+                display.textContent = 'Error';
+            }
+        }
+        else{
+            display.textContent += value;
+        }
+    });
 });
-decrementButton.addEventListener('click', () => {
-    count--;
-    updatecounter();
-});
-resetButton.addEventListener('click', () => {
-    count=0;
-    updatecounter();
-});
-updatecounter();
